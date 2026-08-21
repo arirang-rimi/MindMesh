@@ -1,0 +1,16 @@
+# This file only exists to override deploy-time settings for
+# individual Edge Functions — nothing else in this project reads it.
+
+[functions.data-proxy]
+# data-proxy receives a Firebase ID token in its Authorization header,
+# not a Supabase-signed JWT — it verifies that token itself inside the
+# function (see supabase/functions/data-proxy/index.ts). Supabase's
+# default platform-level JWT check runs BEFORE the function code and
+# would reject Firebase's token outright, since it isn't signed with
+# this project's JWT secret, so that platform check has to be turned
+# off for this function specifically.
+#
+# groq-proxy and openai-embed are untouched by this file and keep
+# Supabase's default (verify_jwt = true), since those are still called
+# with the Supabase anon key as before.
+verify_jwt = false

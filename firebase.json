@@ -1,0 +1,18 @@
+{
+  "flutter": {"platforms": {"android": {"default": {"projectId": "mindmesh-d43d8", "appId": "1:380712810026:android:aa32dc9d0cb7e9c69d3553", "fileOutput": "android/app/google-services.json"}}, "dart": {"lib/firebase_options.dart": {"projectId": "mindmesh-d43d8", "configurations": {"android": "1:380712810026:android:aa32dc9d0cb7e9c69d3553", "web": "1:380712810026:web:7a6fef0802d2d1c39d3553"}}}}},
+  "hosting": [
+    {
+      "site": "mindmesh-d43d8",
+      "public": "public",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
+    },
+    {
+      "site": "mindmesh-app-d43d8",
+      "public": "build/web",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+      "rewrites": [
+        {"source": "**", "destination": "/index.html"}
+      ]
+    }
+  ]
+}
